@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<html>
+<head><meta charset="utf-8"><title>Neon Dash</title></head>
+<body style="background:#0b0b12">
+<canvas id="game" width="640" height="240"></canvas>
+<script>
+const c = document.getElementById('game'), x = c.getContext('2d');
+let y = 200, vy = 0, alive = true;
+addEventListener('keydown', e => { if (e.code === 'Space' && y >= 200) vy = -11; });
+(function loop(){
+  x.fillStyle = '#0b0b12'; x.fillRect(0,0,640,240);
+  vy += 0.6; y = Math.min(200, y + vy);
+  x.fillStyle = '#39ffdc'; x.fillRect(60, y, 24, 24);
+  x.fillStyle = '#22223a'; x.fillRect(0, 224, 640, 16);
+  if (alive) requestAnimationFrame(loop);
+})();
+</script>
+</body>
+</html>
